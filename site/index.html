@@ -2,42 +2,82 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pet Robot | Arduino robotics project</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<style>
-*{box-sizing:border-box}body{margin:auto;width:min(1120px,90%);background:#f9f9f9;color:#142b48;font:17px/1.6 system-ui}
-header,nav,header a,figure div{display:flex;align-items:center;gap:14px}header,figure div{justify-content:space-between}
-header{padding:22px 0;border-bottom:1px solid #ccd5df;font-weight:750}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-section{display:grid;grid-template-columns:45% 51%;gap:4%;align-items:center;padding:7vw 0}
-small{font:bold 13px monospace;letter-spacing:2px;color:#07766a}
-h1{font-size:clamp(58px,8vw,100px);line-height:1;letter-spacing:-.07em;margin:16px 0}
-p{max-width:420px;color:#496076}nav{margin-top:30px}
-nav a,button{padding:12px 20px;border-radius:30px;font:bold 15px system-ui;background:#ffbf36;border:none;color:inherit;cursor:pointer}
-figure{margin:0}figure img{width:100%;height:clamp(240px,28vw,390px);object-fit:contain;mix-blend-mode:multiply}
-figure div{justify-content:center}button{background:#e5eaf0;padding:9px 16px}button[aria-pressed=true]{background:#142b48;color:white}
-article{background:#142b48;color:white;padding:clamp(20px,4vw,52px);border-radius:26px;margin-bottom:50px}article small{color:#56edcf}h2{margin:8px 0 24px;font-size:34px}video{width:100%;display:block;border-radius:12px;background:black}
-@media(max-width:760px){section{display:block;padding:44px 0}figure{margin-top:26px}}
-</style>
-<header><a href="./"><img src="icon.svg" width="40" alt="">Pet Robot</a><a href="https://github.com/AmjadAzward/Pet-Robot">GitHub ↗</a></header>
-<main>
-<section>
-<div><small>ARDUINO ROBOTICS</small>
-<h1>Pet Robot</h1>
-<p>Meet a wheeled companion that can follow your hand, steer around obstacles, and wag its tail. Take the controls over Bluetooth or let its sensors guide it.</p>
-<nav><a href="#demo">Watch demo ↓</a></nav></div>
-<figure><img id="model" src="front.png" alt="Pet Robot assembled chassis">
-<div><button aria-pressed="true" data-view="front">Assembled</button><button aria-pressed="false" data-view="base">Underside</button></div></figure>
+<title>Pet Robot · Project dashboard</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="dashboard.css">
+<header><div class="wrap">
+<a class="brand" href="./"><img src="icon.svg" width="42" alt="">Pet Robot</a>
+<nav><a href="#overview">Overview</a><a href="#design">Design changes</a><a href="#documents">Documents</a></nav>
+<a class="repo" href="https://github.com/AmjadAzward/Pet-Robot">GitHub ↗</a>
+</div></header>
+<main class="wrap" id="overview">
+<div class="row intro"><div><small>NIBM &nbsp; / &nbsp; ROBOTICS APPLICATION DEVELOPMENT</small>
+<h1>Project dashboard</h1></div>
+<a class="primary" href="#demo">▷ &nbsp; Watch demo</a></div>
+<div class="grid">
+<section class="model">
+<div class="row"><h2>Robot model</h2><div class="tabs">
+<button aria-pressed="true" data-view="front">Assembled</button><button aria-pressed="false" data-view="base">Underside</button></div></div>
+<img id="model" src="front.png" alt="Assembled Pet Robot">
+<div class="row caption"><span>FIG. 01 &nbsp; / &nbsp; CHASSIS</span><span>GROUP 24</span></div>
 </section>
-<article id="demo"><small>PROJECT VIDEO</small><h2>Pet Robot in motion</h2><video controls playsinline preload="metadata" src="demo.mp4"></video></article>
+<section class="budget"><small>FINAL REPORT &nbsp; / &nbsp; MATERIALS</small>
+<h2>Rs 21,850</h2>
+<p><strong>+24.7%</strong> &nbsp; Rs 4,325 above proposal</p>
+<div class="row">Proposal <b>Rs 17,525</b></div><div class="bar"></div>
+<div class="row">Final report <b>Rs 21,850</b></div><div class="bar final"></div>
+<footer>Both totals come from the project documents.</footer>
+</section>
+<section><h2>Operating modes</h2>
+<div class="modes"><button aria-pressed="true">Manual</button><button aria-pressed="false">Avoid obstacles</button><button aria-pressed="false">Follow</button></div>
+<div aria-live="polite"><small id="key">BLUETOOTH COMMAND 01</small><p id="detail"></p></div>
+</section>
+<section><h2>Sensor responses</h2>
+<dl><dt>Touch</dt><dd>Tail wags</dd><dt>Smoke</dt><dd>Buzzer sounds</dd><dt>Low light</dt><dd>LEDs turn on</dd></dl>
+</section>
+</div>
+<section id="design"><h2>From proposal to prototype</h2>
+<p>Group 24 designed a low-maintenance companion. Moving to wheels let the team use two servos for the head and tail.</p>
+<table><thead><tr><th>System</th><th>Dec 2024 · Proposal</th><th>Mar 2025 · Final report</th></tr></thead>
+<tbody>
+<tr><th>Motion</th><td>Walking and sitting with six servos</td><td>DC motors drive the wheels. Two servos move the head and tail.</td></tr>
+<tr><th>Control</th><td>One Arduino Uno, phone control and optional gestures</td><td>Two Arduino Unos share motor and sensor tasks over I2C. A phone sends Bluetooth commands.</td></tr>
+<tr><th>Interaction</th><td>LED panel to display emotions</td><td>Touch triggers a tail wag. Ambient light controls the LEDs.</td></tr>
+<tr><th>Navigation</th><td>One infrared sensor and one ultrasonic sensor</td><td>Two infrared sensors guide turns. An ultrasonic sensor measures distance.</td></tr>
+</tbody></table>
+<p><b>Reported limitations</b> &nbsp; Uneven floors make steering harder, battery life limits each run, and temperature changes can affect sensor readings.</p>
+</section>
+<div class="grid">
+<section id="demo"><h2>Prototype demonstration</h2><video controls playsinline preload="metadata" src="demo.mp4"></video></section>
+<section id="documents"><h2>Project documents</h2>
+<a href="https://github.com/AmjadAzward/Pet-Robot/blob/main/Proposal/Robotics.pdf">Project proposal <span>PDF ↗</span></a>
+<a href="https://github.com/AmjadAzward/Pet-Robot/raw/refs/heads/main/Final%20Progress/Final%20Progress.docx">Final report <span>DOCX ↓</span></a>
+<a href="https://github.com/AmjadAzward/Pet-Robot/tree/main/Final%20Progress/Codes">Arduino sketches <span>GitHub ↗</span></a>
+<p>Group 24 · HNDSE 24.2 F<br>Azward M A, Ilma M H F, Iroshan S G H</p></section>
+</div>
 </main>
 <script>
-const views = document.querySelectorAll('button');
-const model = document.querySelector('#model');
-views.forEach(button => button.onclick = () => {
-  model.src = button.dataset.view + '.png';
-  model.alt = 'Pet Robot model — ' + button.textContent;
-  views.forEach(view => view.setAttribute('aria-pressed', view === button));
+function selector(query, update) {
+  const buttons = document.querySelectorAll(query);
+  buttons.forEach((button,i) => button.onclick = () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', item === button));
+    update(button,i);
+  });
+  buttons[0].click();
+}
+selector('.tabs button',(button,i)=>{
+  const model=document.querySelector('#model');
+  model.src=button.dataset.view+'.png';
+  model.alt=button.textContent+' view of Pet Robot';
+  document.querySelector('.caption span').textContent='FIG. 0'+(i+1)+'  /  CHASSIS';
+});
+selector('.modes button',(_,i)=>{
+  document.querySelector('#key').textContent='BLUETOOTH COMMAND  '+(i+1);
+  document.querySelector('#detail').textContent=[
+    'Drive from a phone using U for forward, D for reverse, L and R to turn, and S to stop. The robot starts in manual mode.',
+    'The ultrasonic sensor checks the path ahead. Below 15 cm, the controller stops the wheels and turns right before checking again.',
+    'Two infrared sensors guide left and right turns. When neither requests a turn, the robot moves forward if the target is closer than 120 cm. Otherwise it stops.'
+  ][i];
 });
 </script>
 </html>
