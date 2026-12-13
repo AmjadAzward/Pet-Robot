@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220">
+<defs><linearGradient id="bg"><stop stop-color="#142b48"/><stop offset="1" stop-color="#116d76"/></linearGradient></defs>
+<rect width="1000" height="220" rx="24" fill="url(#bg)"/>
+<g font-family="Verdana,sans-serif" font-weight="bold"><text x="64" y="75" font-size="20" letter-spacing="5" fill="#56edcf">ARDUINO ROBOTICS</text><text x="58" y="163" font-size="82" fill="white">Pet <tspan fill="#ffbf36">Robot</tspan></text></g>
+<g transform="translate(800 110)" fill="none" stroke="#56edcf" opacity=".35"><circle r="104"/><circle r="141"/><circle r="178"/></g>
+<path d="M800 88V45" stroke="white" stroke-width="9"/><circle cx="800" cy="45" r="13" fill="#56edcf"/><rect x="720" y="72" width="160" height="103" rx="35" fill="#ffbf36"/><path d="M766 111v24m68-24v24" stroke="#142b48" stroke-width="21" stroke-linecap="round"/>
+</svg>

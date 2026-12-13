@@ -1,39 +1,41 @@
-##  Setup Guide - Pet Robot
+<div align="center">
 
-> For detailed hardware setup and required components, please **refer to the project report**.
+![Pet Robot — Arduino Robotics](banner.svg)
 
-![Pet Robot Screenshot](https://raw.githubusercontent.com/AmjadAzward/Pet-Robot/main/Images/Screenshot%202025-02-20%20092318.png)
+[![Live on Vercel](https://img.shields.io/badge/Live_on-Vercel-142B48?style=for-the-badge&logo=vercel)](https://pet-robot.vercel.app)
+![Arduino](https://img.shields.io/badge/Arduino-00878F?style=for-the-badge&logo=arduino&logoColor=white)
+![Bluetooth](https://img.shields.io/badge/Bluetooth-3455DB?style=for-the-badge&logo=bluetooth&logoColor=white)
+![I2C](https://img.shields.io/badge/I2C-FFBF36?style=for-the-badge&logoColor=142B48)
 
-![Pet Robot Screenshot](https://raw.githubusercontent.com/AmjadAzward/Pet-Robot/main/Images/Screenshot%202025-02-20%20092806.png)
+**A wheeled Arduino companion that follows movement, avoids obstacles, and wags its tail when touched.**
 
----
+[Watch the demo](https://pet-robot.vercel.app/#demo) · [Project report](Final%20Progress/Final%20Progress.docx) · [Arduino sketches](Final%20Progress/Codes)
 
-###  Software Setup (Arduino IDE)
+</div>
 
-1. **Install Arduino IDE**  
-   Download and install the latest Arduino IDE from:  
-   [https://www.arduino.cc/en/software](https://www.arduino.cc/en/software)
+## Robot design
 
-2. **Open the Project**  
-   Launch Arduino IDE and open the provided project folder containing the source code files.
+| Assembled chassis | Underside |
+| :---: | :---: |
+| ![Front view showing the ultrasonic sensor and controller](Images/Screenshot%202025-02-20%20092318.png) | ![Underside showing the wheels and battery pack](Images/Screenshot%202025-02-20%20092806.png) |
 
-3. **Install Required Libraries**  
-   Use **Sketch → Include Library → Manage Libraries** to install any necessary libraries such as:  
-   - `Servo`  
-   - `NewPing`  
-   - `SoftwareSerial`
+Two Arduino boards communicate over I2C. The [motor controller](Final%20Progress/Codes/Master/master/master.ino) receives Bluetooth commands and drives the wheels. The [sensor controller](Final%20Progress/Codes/Slave/slave/slave.ino) reads the sensors and operates the head, tail, and buzzer.
 
-4. **Connect the Arduino Board**  
-   Plug your Arduino board into your computer via USB.
+## Bluetooth controls
 
-5. **Select Board and Port**  
-   Go to **Tools → Board** and select your Arduino model.  
-   Then, select the correct **COM port** under **Tools → Port**.
+Send a single character from a Bluetooth terminal to select a mode.
 
-6. **Upload the Code**  
-   Click the **Upload** button (→) to compile and upload the code to your Arduino board.
+| Key | Mode | Behavior |
+| :---: | :--- | :--- |
+| `1` | Manual | Use `U` for forward, `D` for reverse, `L` and `R` to turn, and `S` to stop. |
+| `2` | Obstacle avoidance | The robot stops and turns right when it detects an obstacle within 15 cm. |
+| `3` | Follow | Infrared sensors guide steering while the ultrasonic sensor measures distance. |
 
-7. **Bluetooth Communication**  
-   Use a Bluetooth terminal app on your PC or smartphone to send commands to the robot wirelessly.
+In manual mode, send `H` to sound the buzzer and `P` to silence it.
 
----
+## Hardware setup
+
+1. Follow the [project report](Final%20Progress/Final%20Progress.docx) for components and wiring.
+2. Open both sketches in [Arduino IDE](https://www.arduino.cc/en/software/). Install **Servo** through Library Manager and use the board package’s **Wire** library.
+3. In `master.ino`, rename the pin declaration `RightMotorForwar_d` to `RightMotorForward` before compiling.
+4. Select the board and port for each controller, then upload its corresponding sketch. Pair the Bluetooth module with your phone or computer. The sketches use 9600 baud.

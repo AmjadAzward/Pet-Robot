@@ -1,0 +1,4 @@
+{
+  "buildCommand": "mkdir -p dist && cp site/* dist/ && cp Images/*092318.png dist/front.png && cp Images/*092806.png dist/base.png && cp 'Final Progress/Demonstration.mp4' dist/demo.mp4",
+  "outputDirectory": "dist"
+}

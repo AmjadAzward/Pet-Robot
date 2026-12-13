@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Robot | Arduino robotics project</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,90%);background:#f9f9f9;color:#142b48;font:17px/1.6 system-ui}
+header,nav,header a,figure div{display:flex;align-items:center;gap:14px}header,figure div{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid #ccd5df;font-weight:750}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+section{display:grid;grid-template-columns:45% 51%;gap:4%;align-items:center;padding:7vw 0}
+small{font:bold 13px monospace;letter-spacing:2px;color:#07766a}
+h1{font-size:clamp(58px,8vw,100px);line-height:1;letter-spacing:-.07em;margin:16px 0}
+p{max-width:420px;color:#496076}nav{margin-top:30px}
+nav a,button{padding:12px 20px;border-radius:30px;font:bold 15px system-ui;background:#ffbf36;border:none;color:inherit;cursor:pointer}
+figure{margin:0}figure img{width:100%;height:clamp(240px,28vw,390px);object-fit:contain;mix-blend-mode:multiply}
+figure div{justify-content:center}button{background:#e5eaf0;padding:9px 16px}button[aria-pressed=true]{background:#142b48;color:white}
+article{background:#142b48;color:white;padding:clamp(20px,4vw,52px);border-radius:26px;margin-bottom:50px}article small{color:#56edcf}h2{margin:8px 0 24px;font-size:34px}video{width:100%;display:block;border-radius:12px;background:black}
+@media(max-width:760px){section{display:block;padding:44px 0}figure{margin-top:26px}}
+</style>
+<header><a href="./"><img src="icon.svg" width="40" alt="">Pet Robot</a><a href="https://github.com/AmjadAzward/Pet-Robot">GitHub ↗</a></header>
+<main>
+<section>
+<div><small>ARDUINO ROBOTICS</small>
+<h1>Pet Robot</h1>
+<p>Meet a wheeled companion that can follow your hand, steer around obstacles, and wag its tail. Take the controls over Bluetooth or let its sensors guide it.</p>
+<nav><a href="#demo">Watch demo ↓</a></nav></div>
+<figure><img id="model" src="front.png" alt="Pet Robot assembled chassis">
+<div><button aria-pressed="true" data-view="front">Assembled</button><button aria-pressed="false" data-view="base">Underside</button></div></figure>
+</section>
+<article id="demo"><small>PROJECT VIDEO</small><h2>Pet Robot in motion</h2><video controls playsinline preload="metadata" src="demo.mp4"></video></article>
+</main>
+<script>
+const views = document.querySelectorAll('button');
+const model = document.querySelector('#model');
+views.forEach(button => button.onclick = () => {
+  model.src = button.dataset.view + '.png';
+  model.alt = 'Pet Robot model — ' + button.textContent;
+  views.forEach(view => view.setAttribute('aria-pressed', view === button));
+});
+</script>
+</html>
